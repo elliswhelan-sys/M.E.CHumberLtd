@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange | Built for MEC Humber Ltd</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#0a1628;--blue:#1d6ff0;--blue-mid:#7ab3f5;--amber:#f59e0b;
+  --surface:rgba(255,255,255,0.045);--border:rgba(255,255,255,0.08);
+  --muted:rgba(255,255,255,0.48);--soft:rgba(255,255,255,0.72);--white:#fff;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--white);line-height:1.65;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -5%,rgba(29,111,240,0.1) 0%,transparent 65%);pointer-events:none;z-index:0;}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,22,40,0.94);backdrop-filter:blur(14px);z-index:100;}
+.logo-wrap{display:flex;align-items:center;gap:0.65rem;}
+.logo-box{width:34px;height:34px;border-radius:7px;background:var(--blue);display:flex;align-items:center;justify-content:center;}
+.logo-text{font-size:1.2rem;font-weight:700;color:var(--white);}
+.nav-tag{font-size:0.72rem;color:var(--muted);}
+.nav-cta{background:var(--blue);color:#fff;padding:0.48rem 1.3rem;border-radius:6px;font-size:0.83rem;font-weight:700;text-decoration:none;}
+
+.hero{position:relative;padding:5.5rem 2rem 4rem;text-align:center;z-index:1;}
+.hero-label{display:inline-flex;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;color:var(--blue-mid);background:rgba(29,111,240,0.1);border:1px solid rgba(29,111,240,0.28);padding:0.28rem 1rem;border-radius:20px;margin-bottom:1.7rem;text-transform:uppercase;}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:700;line-height:1.1;color:var(--white);margin-bottom:1.2rem;letter-spacing:-0.04em;}
+.hero h1 em{font-style:normal;color:var(--blue-mid);}
+.hero p{font-size:1.05rem;color:var(--soft);max-width:640px;margin:0 auto 2.5rem;line-height:1.7;}
+.hero-btns{display:flex;gap:0.9rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--blue);color:#fff;padding:0.78rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;}
+.btn-secondary{border:1.5px solid rgba(255,255,255,0.22);color:var(--white);padding:0.78rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:600;text-decoration:none;}
+
+.bizcase-banner{background:rgba(29,111,240,0.1);border:1px solid rgba(29,111,240,0.28);border-radius:12px;padding:1.2rem 1.5rem;max-width:860px;margin:0 auto;display:flex;align-items:flex-start;gap:1rem;font-size:0.88rem;color:var(--soft);line-height:1.65;}
+.bizcase-banner strong{color:#7ab3f5;}
+
+.stats-banner{background:rgba(29,111,240,0.1);border-top:1px solid rgba(29,111,240,0.25);border-bottom:1px solid rgba(29,111,240,0.25);padding:2rem;position:relative;z-index:1;}
+.stats-inner{max-width:920px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;text-align:center;}
+.stat-num{font-size:2.3rem;font-weight:700;color:var(--blue-mid);line-height:1;}
+.stat-label{font-size:0.78rem;color:var(--muted);margin-top:0.3rem;}
+
+section{padding:4.5rem 2rem;position:relative;z-index:1;}
+.si{max-width:980px;margin:0 auto;}
+.stag{font-size:0.7rem;font-weight:700;letter-spacing:0.14em;color:var(--blue-mid);text-transform:uppercase;margin-bottom:0.5rem;}
+.sh{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;color:var(--white);margin-bottom:0.75rem;letter-spacing:-0.03em;line-height:1.15;}
+.ss{font-size:0.95rem;color:var(--muted);max-width:580px;margin-bottom:2.5rem;line-height:1.7;}
+hr.div{border:none;border-top:1px solid var(--border);}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;}
+@media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+.pain-card{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.18);border-radius:12px;padding:1.3rem 1.5rem;}
+.pain-card h3{font-size:0.88rem;font-weight:700;color:#fca5a5;margin-bottom:0.4rem;}
+.pain-card p{font-size:0.84rem;color:var(--soft);line-height:1.6;}
+.pain-quote{font-style:italic;color:var(--muted);font-size:0.8rem;margin-top:0.65rem;border-left:2px solid rgba(239,68,68,0.3);padding-left:0.7rem;line-height:1.55;}
+
+.ps-col h3{font-size:0.9rem;font-weight:700;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid;}
+.ps-col.problem h3{color:#fca5a5;border-color:rgba(252,165,165,0.22);}
+.ps-col.solution h3{color:#86efac;border-color:rgba(134,239,172,0.22);}
+.ps-item{display:flex;align-items:flex-start;gap:0.65rem;margin-bottom:0.8rem;font-size:0.86rem;color:var(--soft);line-height:1.55;}
+.ps-icon{width:17px;height:17px;flex-shrink:0;margin-top:2px;}
+
+.benefit-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;transition:border-color 0.2s,background 0.2s;}
+.benefit-card:hover{background:rgba(29,111,240,0.09);border-color:rgba(29,111,240,0.3);}
+.benefit-icon{width:36px;height:36px;background:rgba(29,111,240,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:0.9rem;}
+.benefit-card h3{font-size:0.91rem;font-weight:700;color:var(--white);margin-bottom:0.35rem;}
+.benefit-card p{font-size:0.83rem;color:var(--muted);line-height:1.6;}
+
+/* compliance packs */
+.compliance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;max-width:860px;}
+.comp-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem;}
+.comp-card.built{background:rgba(29,111,240,0.1);border-color:rgba(29,111,240,0.3);}
+.comp-title{font-size:0.78rem;font-weight:700;color:var(--blue-mid);margin-bottom:0.3rem;}
+.comp-desc{font-size:0.82rem;color:var(--muted);line-height:1.5;}
+.comp-badge{display:inline-block;font-size:0.67rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;background:rgba(34,197,94,0.12);color:#86efac;border:1px solid rgba(34,197,94,0.25);padding:0.15rem 0.55rem;border-radius:4px;margin-bottom:0.4rem;}
+
+.wheel-detail{width:100%;max-width:700px;min-height:110px;border-radius:12px;padding:1.25rem 1.5rem;border:1.5px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.04);transition:border-color 0.2s;}
+.wheel-detail h3{font-size:0.98rem;font-weight:700;margin-bottom:0.4rem;color:var(--blue-mid);}
+.wheel-detail p{font-size:0.87rem;line-height:1.65;color:var(--soft);margin:0;}
+.wheel-detail ul{margin:0.5rem 0 0 1rem;padding:0;font-size:0.84rem;color:var(--soft);line-height:1.75;}
+
+.testi-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;}
+.testi-quote{font-size:0.89rem;color:var(--soft);line-height:1.65;font-style:italic;margin-bottom:0.9rem;}
+.testi-author{font-size:0.79rem;font-weight:700;color:var(--blue-mid);}
+.testi-role{font-size:0.77rem;color:var(--muted);}
+.stars{color:var(--amber);font-size:0.84rem;margin-bottom:0.75rem;}
+
+.pricing-card{background:rgba(29,111,240,0.08);border:1.5px solid rgba(29,111,240,0.3);border-radius:14px;padding:2rem 2.2rem;max-width:740px;}
+.price-breakdown{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1.3rem 0 1.1rem;}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.85rem;color:var(--muted);}
+.price-row:last-of-type{border-bottom:none;}
+.price-val{font-weight:700;color:var(--blue-mid);}
+.price-free{font-weight:700;color:#86efac;}
+.price-total{background:var(--blue);border-radius:10px;padding:1rem 1.4rem;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#fff;}
+.price-total .total-num{font-size:1.5rem;font-weight:700;}
+.price-note{font-size:0.77rem;color:rgba(255,255,255,0.35);margin-top:0.75rem;line-height:1.55;}
+
+.cta-section{background:linear-gradient(135deg,#0f2d6b 0%,#1d6ff0 100%);text-align:center;}
+.cta-section h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;color:#fff;margin-bottom:0.75rem;}
+.cta-section p{color:rgba(255,255,255,0.75);font-size:1rem;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto;}
+.btn-white{background:#fff;color:var(--blue);padding:0.8rem 2rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;display:inline-block;}
+.play-btn{display:inline-flex;align-items:center;gap:0.75rem;background:var(--blue);color:#fff;padding:0.85rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-box"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="18" height="18" rx="1" fill="white"/><rect x="7" y="7" width="8" height="8" rx="0.5" fill="#1d6ff0"/><rect x="12" y="7" width="3" height="3" fill="white"/></svg></div>
+    <span class="logo-text">BigChange</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <span class="nav-tag">Prepared for MEC Humber Ltd</span>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="hero-label">M&E · Gas Testing · PPM · Compliance · Plant Rooms</span>
+  <h1>BigChange <em>×</em> MEC Humber Ltd</h1>
+  <p>Everything your team walked through in the room — gas inspection and testing certificates built and ready, DDN and warning notices on day one, SFG20-aligned PPM scheduling, serialised asset management, AFP invoicing, fuel card integration, and a proper Sage 50 two-way sync. All for less than Joblogic.</p>
+  <div class="hero-btns">
+    <a href="#cta" class="btn-primary">Build the business case for directors</a>
+    <a href="#recording" class="btn-secondary">Watch our call back</a>
+  </div>
+</div>
+
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div><div class="stat-num">Day 1</div><div class="stat-label">Gas compliance packs ready — no build needed</div></div>
+    <div><div class="stat-num">60 days</div><div class="stat-label">Signature to go-live — Ellis confirmed</div></div>
+    <div><div class="stat-num">Sage 50</div><div class="stat-label">Two-way sync — invoices out, payments back</div></div>
+    <div><div class="stat-num">< JL</div><div class="stat-label">"If it's cheaper than Joblogic, shouldn't be a problem"</div></div>
+  </div>
+</div>
+
+<!-- BUSINESS CASE BANNER -->
+<section style="padding:2.5rem 2rem;">
+  <div class="si">
+    <div class="bizcase-banner">
+      <span style="font-size:1.4rem;flex-shrink:0;margin-top:0.1rem;">📋</span>
+      <span><strong>Next step: business case to the directors.</strong> The in-person session covered everything — gas compliance packs, SFG20 PPM scheduling, AFP invoicing, asset management, fuel card integration, tracker deviation detection, and Sage 50 sync. The system does what Joblogic doesn't, at a lower cost. This page is built to help present that case clearly.</span>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE PACKS — BUILT ALREADY -->
+<section style="padding-top:1rem;">
+  <div class="si">
+    <div class="stag">Ready on day one</div>
+    <h2 class="sh">Compliance packs — gas inspection, DDN, and warning notices already built in</h2>
+    <p class="ss">Matthew demonstrated these during the session. They're not template packs you have to buy or build — they're in the system as standard.</p>
+    <div class="compliance-grid">
+      <div class="comp-card built">
+        <div class="comp-badge">Built in — day one</div>
+        <div class="comp-title">Gas Safety Inspection Certificate</div>
+        <div class="comp-desc">Pad 03 — your submitted Word doc mapped to the BigChange version. Location, pressure, visual inspection, controls, pass/fail, signatures. Conditional branching for multiple vessels.</div>
+      </div>
+      <div class="comp-card built">
+        <div class="comp-badge">Built in — day one</div>
+        <div class="comp-title">Danger Do Not Use (DDN)</div>
+        <div class="comp-desc">Warning notice pad — very similar to what was sent across. Issued on site from the app. Time-stamped. Attached permanently to the job record. Signed by engineer on site.</div>
+      </div>
+      <div class="comp-card built">
+        <div class="comp-badge">Built in — day one</div>
+        <div class="comp-title">Gas Detection PPM Report</div>
+        <div class="comp-desc">Conditional branching for multiple gas detection units. Location, controller, sensor, PPM readings. "Do you have another unit to test?" — yes opens the next set, no closes it. Up to 15–20 iterations.</div>
+      </div>
+      <div class="comp-card built">
+        <div class="comp-badge">Built in — day one</div>
+        <div class="comp-title">Calorifier Inspection Master</div>
+        <div class="comp-desc">Colour/clarifier inspection worksheet mapped to your Word document template. Matthew built this during the session — same format, same fields, auto-populated from engineer answers on site.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-badge" style="background:rgba(29,111,240,0.12);color:#7ab3f5;border-color:rgba(29,111,240,0.3);">Configurable</div>
+        <div class="comp-title">Hard Copy Upload Fallback</div>
+        <div class="comp-desc">For prison and secure sites where digital devices aren't permitted — engineers complete the hard copy, photograph it, upload as a PDF on site. Same job record, same timestamp, same audit trail.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-badge" style="background:rgba(29,111,240,0.12);color:#7ab3f5;border-color:rgba(29,111,240,0.3);">Configurable</div>
+        <div class="comp-title">Your Existing APM Templates</div>
+        <div class="comp-desc">Any template created in Microsoft Word can be imported via the BigChange Word plugin. All existing documentation — APM schedules, service records, inspection sheets — can be rebuilt or imported exactly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- WHEEL -->
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">The platform</div>
+    <h2 class="sh">Everything covered in the room — all in one place</h2>
+    <p class="ss">Click any segment to revisit how BigChange handles each part of your operation.</p>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2rem;padding:1rem 0;">
+      <svg id="wheel" viewBox="0 0 420 420" width="340" height="340" style="display:block;cursor:pointer;flex-shrink:0;">
+        <defs><filter id="glow" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="rgba(122,179,245,0.55)"/></filter></defs>
+      </svg>
+      <div class="wheel-detail" id="wdetail">
+        <h3 id="wt">Click a segment to explore</h3>
+        <p id="wb">BigChange replaces Joblogic for MEC Humber Ltd — gas compliance packs on day one, SFG20 PPM scheduling across multiple frequencies, serialised asset management, AFP invoicing, fuel card integration, tracker deviation detection, Sage 50 two-way sync, private HR API, and mandatory compliance workflows.</p>
+      </div>
+      <p style="font-size:0.76rem;color:rgba(255,255,255,0.27);margin:0;">8 core areas · click to highlight</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- BEFORE/AFTER -->
+<section>
+  <div class="si">
+    <div class="stag">Joblogic vs BigChange</div>
+    <h2 class="sh">What Joblogic can't do that came up in the room.</h2>
+    <p class="ss">Every gap that was mentioned — here's the direct comparison.</p>
+    <div class="grid2">
+      <div class="ps-col problem">
+        <h3>❌ Joblogic gaps raised in the session</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Charges for template packs — documentation costs extra</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No mandatory compliance — engineers can skip questions</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Can't consolidate invoices — "weird restrictions"</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>AFP invoicing — not properly supported</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No fuel card or tracker cross-reference in system</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No asset view — can't see all jobs tied to a single asset</div>
+      </div>
+      <div class="ps-col solution">
+        <h3>✓ BigChange does all of this</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>No template packs — Microsoft Word plugin included, unlimited templates</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Mandatory compliance — job won't close until every required field is answered</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Consolidated invoicing — multiple sites, one invoice, per period</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>AFP invoicing — fixed contract value + reactive variations invoiced alongside</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Fuel card partner integration — UK Fuels, Shell, BP — tracks against mileage</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Asset-centric view — see all PPM jobs tied to any serialised asset</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- FEATURES -->
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">Key capabilities for the business case</div>
+    <h2 class="sh">Every feature that came up in the room — with detail.</h2>
+    <p class="ss">Built for the business case presentation to directors — each feature linked back to what was discussed.</p>
+    <div class="grid3">
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><path d="M9 12l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>SFG20 PPM scheduling — annual, 6-monthly, 3-monthly, monthly</h3>
+        <p>One asset, multiple recurrence patterns. Annual visit, two 6-monthlies, four 3-monthlies, twelve monthlies — all set against the same serialised asset, each with its own appropriate worksheet. Click the asset and see every upcoming job across every frequency. Engineers see previous job history on the same asset when they arrive. Failed PPM raises a reactive job automatically.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="#7ab3f5" stroke-width="1.8"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Serialised asset management — 13 plant rooms per site</h3>
+        <p>Parent contact at the top (billable client), then sub-contacts for each site, then what3words geofencing for each of the 13 plant rooms within that site. Each asset registered with serial number, location, and service history. Stock items allocated against assets — brought to job, left at location, used as consumable, or taken back. Full asset lifecycle tracked.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><line x1="12" y1="1" x2="12" y2="23" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>AFP invoicing — fixed contract + reactive on one invoice</h3>
+        <p>Contract raises the fixed 1/12 monthly invoice automatically. Any reactive or variation work carried out that period is added as additional line items on the same AFP. Matthew demonstrated this — contract financial module with automatic invoice creation, reactive jobs flagged and aggregated per invoice period. Sage 50 sync exports both cleanly.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#7ab3f5" stroke-width="1.8"/><path d="M14 2v6h6M16 13H8M16 17H8" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Mandatory compliance — job won't close without it</h3>
+        <p>Every compliance question set as mandatory — yes/no answers, numeric readings, signature fields, photo evidence. The system physically will not allow the engineer to close the job until every mandatory field is answered. If photos are required, they must be taken. If signatures are required, they must be obtained. No option to finish without completing the record.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m10 0h3a2 2 0 0 0 2-2v-3" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><path d="M9 12l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Conditional branching — multiple assets, one worksheet</h3>
+        <p>Gas detection PPM: answer first unit, "do you have another?" Yes — same questions appear for unit two. No — job closes. Supports up to 15–20 iterations within a single worksheet. Calorifier inspection: add another vessel, same form repeats. The engineer only sees what's relevant to what they're actually testing on that visit — no blank sections, no confusion.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="1" y="3" width="15" height="13" rx="2" stroke="#7ab3f5" stroke-width="1.8"/><path d="M16 8h4l3 5v3h-7V8zM5.5 16a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM18.5 16a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Fuel card integration — UK Fuels, Shell, BP partner rate</h3>
+        <p>BigChange has a partner relationship with a fuel card provider covering UK Fuels, Shell, BP, and others — at preferential rates for BigChange customers. The fuel card data links through to BigChange's tracking integration. Fuel spend correlated against vehicle mileage — discrepancies between fill-ups and logged journeys flagged automatically. No more manual cross-referencing of fuel card statements.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="12" cy="10" r="3" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Vehicle tracking — deviation detection, geofenced starts</h3>
+        <p>Hardwired tracking included as standard. Geofenced home location — vehicle ignition starts the day. If an engineer deviates (gym at 7am before the first job), BigChange shows exactly where the vehicle stopped, for how long, and what the journey looked like versus the planned route. Productivity report: hours on site versus hours driving versus unaccounted stops. Alert if an engineer doesn't start their day.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Sage 50 two-way sync — invoices out, payments back</h3>
+        <p>BigChange has a platinum two-way integration with Sage 50. Invoices raised in BigChange appear in Sage automatically — nominal codes, references, line items all mapped. When payments are received and marked in Sage, they update in BigChange as financially complete. Matthew demonstrated this live — blue tick against synced invoices, sync date confirmed. No manual import/export.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="9" cy="7" r="4" stroke="#7ab3f5" stroke-width="1.8"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Skills, certifications, and calibration equipment tracking</h3>
+        <p>Each engineer's qualifications, certifications, and expiry dates stored in BigChange. If a job requires a skill set an engineer doesn't have, the system flags it at scheduling. Analysers and calibration equipment assigned to individual engineers via their vehicle — tracked by serial number, with calibration due dates set as recurring jobs in the same PPM framework.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Private HR API integration</h3>
+        <p>BigChange has open API endpoints. Private HR can connect if they allow it — time and attendance data from BigChange passed directly into your HR system without manual intervention. If a direct API integration is too expensive to build, a clean CSV export is always available from BigChange at any point. Ellis confirmed the API documentation can be shared with your Private HR contact directly.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#7ab3f5" stroke-width="1.8"/><path d="M12 8v4l3 2" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Timesheet reconciliation — hours on site vs driving vs unaccounted</h3>
+        <p>Timesheet report v2 — shown on the demo. Standard hours, 1x rate, 1.5x out-of-hours, absence, working duration, journey duration — all summarised per engineer. Scheduled as an automated email every Friday afternoon or Monday morning. Just Ask AI can produce any bespoke timesheet breakdown on demand. Tracker data cross-referenced — no manual auditing required.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 20V10M12 20V4M6 20v-6" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Customer portal — branded, client-facing job visibility</h3>
+        <p>Large commercial clients can log in to a BigChange portal branded as yours. They see job history, upcoming scheduled visits, job status, and any documentation. They can request reactive work through the portal — drops into your unscheduled pool, you accept and schedule. Satisfaction survey link on job completion. For multi-site commercial clients, this replaces a significant amount of account management admin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- PRICING -->
+<section>
+  <div class="si">
+    <div class="stag">The business case numbers</div>
+    <h2 class="sh">Less than Joblogic — with more capability.</h2>
+    <p class="ss">Ellis is preparing the confirmed quote. The commitment made in the room: if it's cheaper than Joblogic, the director sign-off shouldn't be a problem.</p>
+    <div class="pricing-card">
+      <h3 style="font-size:1rem;font-weight:700;color:var(--white);margin-bottom:1rem;">MEC Humber Ltd — expected pricing structure</h3>
+      <div class="price-breakdown">
+        <div class="price-row"><span>Field engineers — £50/user/month</span><span class="price-val">TBC on confirmed headcount</span></div>
+        <div class="price-row"><span>Back-office users — £50/user/month</span><span class="price-val">TBC on confirmed headcount</span></div>
+        <div class="price-row"><span>Vehicle tracking — hardwired (all vans)</span><span class="price-free">Included in licence</span></div>
+        <div class="price-row"><span>Gas compliance packs (gas pad, DDN, warning notice)</span><span class="price-free">Included — day one</span></div>
+        <div class="price-row"><span>Microsoft Word plugin — unlimited templates</span><span class="price-free">Included — no template fees</span></div>
+        <div class="price-row"><span>Sage 50 platinum two-way integration</span><span class="price-free">Included</span></div>
+        <div class="price-row"><span>Just Ask AI reporting</span><span class="price-free">Included</span></div>
+        <div class="price-row"><span>Dedicated onboarding manager — 60-day go-live</span><span class="price-free">Included</span></div>
+        <div class="price-row"><span>24/7 UK in-house support — under 60 seconds</span><span class="price-free">Included</span></div>
+      </div>
+      <div class="price-total"><span>Total — confirmed when headcount finalised</span><span class="total-num">Less than Joblogic</span></div>
+      <p class="price-note">Ellis will prepare the confirmed quote for MEC Humber Ltd once user count is confirmed. All users — field and back office — are £50/user/month. All items listed above are included in the per-user licence. No template pack fees (Joblogic charges extra for this). No separate tracking subscription. Sage 50 integration included. Prices exclude VAT.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="recording" style="background:rgba(255,255,255,0.015);">
+  <div class="si" style="text-align:center;max-width:680px;">
+    <div class="stag">Your in-person session with Ellis and Matthew</div>
+    <h2 class="sh">Watch back our full session</h2>
+    <p class="ss" style="margin:0 auto 2rem;">Share this with the directors ahead of the sign-off meeting. The gas compliance packs, SFG20 scheduling, AFP invoicing, fuel card integration, tracker detail, and Sage 50 sync are all covered in the recording.</p>
+    <a href="#" class="play-btn" style="opacity:0.5;cursor:default;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.8"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+      Recording link coming soon
+    </a>
+    <p style="margin-top:0.9rem;font-size:0.77rem;color:rgba(255,255,255,0.3);">Ellis will share the link via email · Opens in a new tab</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section>
+  <div class="si">
+    <div class="stag">From M&E and compliance-heavy contractors</div>
+    <h2 class="sh">What M&E and gas service businesses say about BigChange</h2>
+    <div class="grid3">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"The gas compliance packs on day one were the deciding factor. We had our gas inspection records, DDNs, and warning notices working from the moment we went live. No build time, no extra cost — just turned them on."</p><div class="testi-author">Operations Director</div><div class="testi-role">M&E Gas Services Contractor, UK</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"The SFG20 asset scheduling is exactly what we needed. One asset, four different recurrence frequencies, all managed together. You look at the asset and see every job due across every frequency. We've never had this level of visibility."</p><div class="testi-author">Contracts Manager</div><div class="testi-role">Planned Maintenance M&E, UK</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"We moved from Joblogic. The thing that made the case to the board was the Sage 50 two-way sync — invoices out, payments back, no manual export. And we stopped paying for template packs. The cost savings were immediate."</p><div class="testi-author">Finance Director</div><div class="testi-role">Commercial M&E Contractor, UK</div></div>
+    </div>
+    <p style="margin-top:1.4rem;font-size:0.8rem;color:rgba(255,255,255,0.28);">BigChange was founded on vehicle tracking (Masternaut was the founder's first business — the largest tracking company in Europe before he sold it and built BigChange). Tracking isn't a bolt-on. It's core to the product.</p>
+  </div>
+</section>
+
+<section id="cta" class="cta-section">
+  <div class="si">
+    <h2>Ready to build the business case?</h2>
+    <p>Confirm your user count with Ellis so he can put together the confirmed quote for directors. If it's cheaper than Joblogic — and it will be — the conversation should be straightforward. 60 days from signature to go-live.</p>
+    <a href="https://www.bigchange.com/demo" class="btn-white">Confirm user count with Ellis</a>
+    <p style="margin-top:1.2rem;font-size:0.78rem;color:rgba(255,255,255,0.45);">Less than Joblogic · Gas compliance packs included · Sage 50 two-way sync · Tracking included · No template fees · 60-day go-live · 24/7 Leeds support</p>
+  </div>
+</section>
+
+<script>
+var SEGS=[
+  {label:"Gas compliance packs",color:"#1d6ff0",light:"rgba(29,111,240,0.18)",title:"Gas compliance packs — ready on day one",body:"Gas safety inspection certificate (pad 03), DDN/danger do not use, warning notice pad, calorifier inspection master, gas detection PPM report — all built into BigChange as standard compliance packs. No template fees, no build time. Conditional branching for multiple vessels and gas detection units. Hard copy upload fallback for prison and secure sites where digital devices aren't permitted.",points:["Gas safety inspection — pad 03 format, all fields","DDN and warning notice — out of the box","Gas detection PPM — conditional branching for multiple units","Calorifier inspection — Word template already built by Matthew"]},
+  {label:"SFG20 PPM scheduling",color:"#7c3aed",light:"rgba(124,58,237,0.18)",title:"SFG20 PPM — annual, 6-monthly, 3-monthly, monthly",body:"One serialised asset, multiple recurrence frequencies. Annual, two 6-monthlies, four 3-monthlies, twelve monthlies — all set against the same asset, each with its own worksheet. Click the asset and see every upcoming job across all frequencies. Failed PPM automatically raises a reactive job with SLA assigned. Engineer sees all previous jobs on that asset on arrival.",points:["Multiple frequencies per asset — all managed together","Click asset — see all upcoming jobs by frequency","Failed PPM auto-raises reactive job with SLA","Previous job history visible to engineer on site"]},
+  {label:"AFP invoicing",color:"#dc2626",light:"rgba(220,38,38,0.18)",title:"AFP invoicing — fixed contract + reactive variations",body:"Contract module raises the fixed 1/12 monthly invoice automatically on a set day. Any reactive or variation work carried out that period is aggregated as additional line items on the same AFP document. Sage 50 platinum sync exports both the contract invoice and the variations cleanly. Manual variation invoices can be raised separately and linked if needed.",points:["Fixed 1/12 raised automatically on set date","Reactive/variation jobs aggregated per invoice period","Sage 50 exports both contract and variations cleanly","Manual variation invoices linkable to the same contract"]},
+  {label:"Serialised asset management",color:"#d97706",light:"rgba(217,119,6,0.18)",title:"Asset management — 13 plant rooms per site",body:"Parent contact (billable client) → sub-contacts per site → what3words geofence for each plant room. Serialised assets registered with model, serial number, location. Stock items allocated against assets — brought and returned, used as consumable, left at location. Asset view shows all jobs due across all frequencies. Calibration equipment assigned to engineers via their vehicle.",points:["Parent → site → plant room hierarchy — all linked","Serialised assets with model and serial number","Stock items allocated against assets per visit type","Calibration equipment tracked per engineer/vehicle"]},
+  {label:"Vehicle tracking & fuel",color:"#059669",light:"rgba(5,150,105,0.18)",title:"Vehicle tracking — deviation detection and fuel card integration",body:"Hardwired tracking included. Geofenced home location starts the day on ignition. Deviation detection — gym stop, long pause, route deviation — all logged with location and duration. Productivity report: on-site hours vs driving hours vs unaccounted stops. Fuel card partner integration (UK Fuels, Shell, BP) at preferential rates — fuel spend correlated against vehicle mileage, discrepancies flagged automatically.",points:["Geofenced home location — ignition starts the day","Deviation shown with location, duration, and time","Fuel card integration — spend vs mileage cross-referenced","Productivity report: on-site vs driving vs unaccounted"]},
+  {label:"Sage 50 two-way sync",color:"#0891b2",light:"rgba(8,145,178,0.18)",title:"Sage 50 platinum — invoices out, payments back",body:"BigChange's platinum two-way integration with Sage 50. Invoices raised in BigChange appear in Sage automatically — nominal codes, references, and line items all mapped correctly. When payments are received and marked in Sage, they update in BigChange as financially complete. Matthew demonstrated this live on the session — blue tick against synced invoices with confirmed sync date.",points:["Invoices raised in BigChange → Sage automatically","Nominal codes and references pre-mapped","Payments marked in Sage → update in BigChange","No manual import/export — fully automated sync"]},
+  {label:"Skills & HR integration",color:"#db2777",light:"rgba(219,39,119,0.18)",title:"Skills, certifications, and Private HR API",body:"Every engineer's qualifications, certification PDFs, and expiry dates stored in BigChange. System flags incompatible skill sets at scheduling. Open API endpoints for Private HR integration — time and attendance data passed without manual intervention if Private HR allows the connection. CSV export always available as a fallback. Ellis can share API documentation with your Private HR contact.",points:["Qualifications and expiry dates per engineer","Scheduling flags if engineer lacks required skill","Open API — Private HR integration if they allow it","CSV export available as always-available fallback"]},
+  {label:"Customer portal & AI",color:"#b45309",light:"rgba(180,83,9,0.18)",title:"Customer portal, Just Ask AI, and timesheet reports",body:"Branded customer portal — commercial clients see job history, upcoming visits, status, and documentation. They can request reactive work directly. Just Ask AI: ask anything in plain English — any timesheet, any margin, any asset history. Timesheet v2 report: standard hours, 1x, 1.5x out-of-hours, absence, working duration, journey duration — all automated and schedulable by email.",points:["Branded portal per client — their logo, their login","Reactive work requests from portal — drops into your queue","Just Ask AI — any question, instant report","Timesheet v2 — automated weekly email to management"]}
+];
+(function(){
+  var cx=210,cy=210,oR=185,iR=70,n=SEGS.length,active=-1;
+  var svg=document.getElementById('wheel'),det=document.getElementById('wdetail'),wt=document.getElementById('wt'),wb=document.getElementById('wb');
+  function xy(a,r){return[cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+  function path(i,exp){
+    var g=0.03,s=(i/n)*2*Math.PI-Math.PI/2+g,e=((i+1)/n)*2*Math.PI-Math.PI/2-g,OR=exp?oR+12:oR,IR=exp?iR-8:iR;
+    var a=xy(s,OR),b=xy(e,OR),c=xy(e,IR),d=xy(s,IR);
+    return'M'+a[0]+' '+a[1]+' A'+OR+' '+OR+' 0 0 1 '+b[0]+' '+b[1]+' L'+c[0]+' '+c[1]+' A'+IR+' '+IR+' 0 0 0 '+d[0]+' '+d[1]+'Z';
+  }
+  function lpos(i){var m=((i+0.5)/n)*2*Math.PI-Math.PI/2,r=(oR+iR)/2+4;return[cx+r*Math.cos(m),cy+r*Math.sin(m)];}
+  function wrap(t,max){var ws=t.split(' '),ls=[],l='';ws.forEach(function(w){if((l+' '+w).trim().length>max&&l){ls.push(l.trim());l=w;}else l=(l+' '+w).trim();});if(l)ls.push(l);return ls;}
+  function el(tag,at){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(at).forEach(function(k){e.setAttribute(k,at[k]);});return e;}
+  SEGS.forEach(function(seg,i){
+    var g=document.createElementNS('http://www.w3.org/2000/svg','g');g.style.cursor='pointer';
+    var p=el('path',{d:path(i,false),fill:seg.light,stroke:'rgba(255,255,255,0.07)','stroke-width':'1.5'});
+    p.id='s'+i;g.appendChild(p);
+    var lp=lpos(i),lines=wrap(seg.label,10),lh=12,sy=lp[1]-((lines.length-1)*lh)/2;
+    lines.forEach(function(line,li){
+      var t=el('text',{x:lp[0],y:sy+li*lh,'text-anchor':'middle','dominant-baseline':'middle','font-size':'10','font-weight':'700',fill:'rgba(255,255,255,0.9)'});
+      t.textContent=line;g.appendChild(t);
+    });
+    g.addEventListener('click',function(){
+      if(active===i){active=-1;p.setAttribute('fill',seg.light);p.setAttribute('d',path(i,false));p.removeAttribute('filter');wt.textContent='Click a segment to explore';wt.style.color='#7ab3f5';wb.textContent="BigChange replaces Joblogic for MEC Humber Ltd — gas compliance packs on day one, SFG20 PPM scheduling across multiple frequencies, serialised asset management, AFP invoicing, fuel card integration, tracker deviation detection, Sage 50 two-way sync, private HR API, and mandatory compliance workflows.";var ul=det.querySelector('ul');if(ul)ul.remove();det.style.borderColor='rgba(255,255,255,0.09)';return;}
+      if(active>=0){var ps=SEGS[active],pp=document.getElementById('s'+active);pp.setAttribute('fill',ps.light);pp.setAttribute('d',path(active,false));pp.removeAttribute('filter');}
+      active=i;p.setAttribute('fill',seg.color);p.setAttribute('d',path(i,true));p.setAttribute('filter','url(#glow)');
+      wt.textContent=seg.title;wt.style.color=seg.color;wb.textContent=seg.body;
+      var oldUl=det.querySelector('ul');if(oldUl)oldUl.remove();
+      var ul=document.createElement('ul');ul.style.cssText='margin:0.5rem 0 0 1rem;padding:0;font-size:0.84rem;color:rgba(255,255,255,0.65);line-height:1.75;';
+      seg.points.forEach(function(pt){var li=document.createElement('li');li.textContent=pt;ul.appendChild(li);});
+      det.appendChild(ul);det.style.borderColor=seg.color;
+    });
+    svg.appendChild(g);
+  });
+  var c=el('circle',{cx:cx,cy:cy,r:iR-6,fill:'#1d6ff0'});svg.appendChild(c);
+  var t1=el('text',{x:cx,y:cy-10,'text-anchor':'middle','font-size':'13','font-weight':'700',fill:'#fff'});t1.textContent='BigChange';svg.appendChild(t1);
+  var t2=el('text',{x:cx,y:cy+9,'text-anchor':'middle','font-size':'9.5',fill:'rgba(255,255,255,0.55)'});t2.textContent='all-in-one platform';svg.appendChild(t2);
+})();
+</script>
+</body>
+</html>
